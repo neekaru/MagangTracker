@@ -12,6 +12,18 @@
         </div>
     </div>
 
+    @if ($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Terjadi kesalahan:</strong>
+            <ul class="mb-0 mt-2">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <div class="row">
         <div class="col-md-8">
             <div class="card shadow-sm">
@@ -29,12 +41,12 @@
                             <div class="col-md-6">
                                 <label for="jam_mulai" class="form-label">Jam Mulai</label>
                                 <input type="time" class="form-control" id="jam_mulai" name="jam_mulai"
-                                    value="{{ $logbook->jam_mulai }}">
+                                    value="{{ $logbook->jam_mulai ? \Carbon\Carbon::parse($logbook->jam_mulai)->format('H:i') : '' }}">
                             </div>
                             <div class="col-md-6">
                                 <label for="jam_selesai" class="form-label">Jam Selesai</label>
                                 <input type="time" class="form-control" id="jam_selesai" name="jam_selesai"
-                                    value="{{ $logbook->jam_selesai }}">
+                                    value="{{ $logbook->jam_selesai ? \Carbon\Carbon::parse($logbook->jam_selesai)->format('H:i') : '' }}">
                             </div>
                         </div>
                         <div class="mb-3">
@@ -66,3 +78,23 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fotoInput = document.getElementById('foto_kegiatan');
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const file = fotoInput.files[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+            e.preventDefault();
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+            alert('⚠️ File foto kegiatan terlalu besar (' + sizeMB + ' MB).\n\n' +
+                  'Batas maksimal upload adalah 5 MB.\n' +
+                  'Silakan kompres / perkecil ukuran file terlebih dahulu.');
+            fotoInput.focus();
+        }
+    });
+});
+</script>
+@endpush

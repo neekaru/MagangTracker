@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Absen;
 use App\Models\Magang;
+use App\Models\Logbook;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -87,6 +88,10 @@ class AbsensiController extends Controller
             'status_kehadiran' => 'required|in:Hadir,Izin,Sakit',
             'keterangan' => 'nullable|string',
             'foto_bukti' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+        ], [
+            'foto_bukti.image' => 'File bukti harus berupa gambar.',
+            'foto_bukti.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'foto_bukti.max' => 'Ukuran foto maksimal 5 MB.',
         ]);
 
         $jenisAbsen = $request->input('jenis_absen');
@@ -115,6 +120,18 @@ class AbsensiController extends Controller
             if ($exists) {
                 return redirect()->back()->withInput()
                     ->with('error', 'Anda sudah melakukan absensi ' . $jenisAbsen . ' pada tanggal ini.');
+            }
+        }
+
+        // Cek kontradiksi: jika sudah ada logbook hari ini, status tidak boleh Sakit/Izin
+        if (in_array($statusKehadiran, ['Sakit', 'Izin'])) {
+            $hasLogbook = Logbook::where('magang_id', $request->magang_id)
+                ->whereDate('tanggal_logbook', $tanggalServer)
+                ->exists();
+
+            if ($hasLogbook) {
+                return redirect()->back()->withInput()
+                    ->with('error', 'Anda sudah mengisi jurnal kegiatan hari ini. Status ' . $statusKehadiran . ' tidak dapat dipilih.');
             }
         }
 

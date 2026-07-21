@@ -66,7 +66,7 @@
 
     <div class="hero-section">
         <div class="hero-content">
-            <h1 class="display-4 fw-bold">Sistem Manajemen Data Karyawan Magang</h1>
+            <h1 class="display-4 fw-bold">Sistem Manajemen Data Akademik Magang</h1>
             <p class="lead mb-4">Sistem manajemen magang yang mudah, transparan, dan paperless untuk jurnal kegiatan
                 serta absensi harian.</p>
             <a href="{{ url('/login') }}" class="btn btn-lg btn-primary me-2">Masuk Sekarang</a>
@@ -102,7 +102,7 @@
     </div>
 
     <footer class="bg-dark text-white text-center py-3">
-        <p class="mb-0">&copy; 2025 Politeknik Sampit. All rights reserved.</p>
+        <p class="mb-0">&copy; 2026 Politeknik Sampit. All rights reserved.</p>
     </footer>
 
     <script src="{{ asset('vendor/js/bootstrap.bundle.min.js') }}"></script>
