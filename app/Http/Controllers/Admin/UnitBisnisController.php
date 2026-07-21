@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\UnitBisnis;
+use Illuminate\Support\Facades\Log;
 
 class UnitBisnisController extends Controller
 {
@@ -35,8 +36,8 @@ class UnitBisnisController extends Controller
         ]);
 
         $res = UnitBisnis::create($validated);
-        if (!res) {
-            Log::info("UnitBisnis Gagal dieksekusi", $res->toArray());
+        if (! $res) {
+            Log::info('UnitBisnis Gagal dieksekusi', ['data' => $validated]);
             return redirect()->route('unit-bisnis.index')->with('error', 'Gagal menambahkan unit bisnis');
         }
 
