@@ -34,7 +34,11 @@ class UnitBisnisController extends Controller
             'nama_unit_bisnis' => 'required|string|max:255|unique:unit_bisnis,nama_unit_bisnis',
         ]);
 
-        UnitBisnis::create($validated);
+        $res = UnitBisnis::create($validated);
+        if (!res) {
+            Log::info("UnitBisnis Gagal dieksekusi", $res->toArray());
+            return redirect()->route('unit-bisnis.index')->with('error', 'Gagal menambahkan unit bisnis');
+        }
 
         return redirect()->route('unit-bisnis.index')->with('success', 'Unit bisnis berhasil ditambahkan');
     }
